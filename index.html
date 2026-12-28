@@ -1717,7 +1717,7 @@ function pilot(x,y,s,t){
  if(zh){
   ctx.font='900 25px "Microsoft YaHei","PingFang SC",sans-serif';ctx.fillStyle='#93faff';
   ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.shadowColor='#001649';ctx.shadowBlur=4;ctx.fillText(t('InProgress'),-8,5)
+  ctx.shadowColor='#001649';ctx.shadowBlur=4;ctx.fillText(L('Sedang AFK','挂机中'),-8,5)
  }else paint('g_gj_Sedang AFK',-12,5,116,28);
  for(let i=0;i<3;i++)paint('g_gj_dian',(zh?36:47)+i*9,11,8,8,0,(t*2-i*.37+2)%2>1.46?.25:1);
  ctx.restore()
@@ -1920,7 +1920,7 @@ function init(){
  $('entry').onclick=()=>{initAudio();play('click',.48);openSetup()};
  click(ing.get('Btn_Close'),'hideMarker',()=>{marker=false;updateLayers()},'×');
  click(ing.get('di'),'marker',openSetup,'AFK');
- const text=create('div');text.id='afkLabel';text.textContent=t('InProgress');ing.get('di').append(text);
+ const text=create('div');text.id='afkLabel';text.textContent=L('Sedang AFK','挂机中');ing.get('di').append(text);
  $('lang').onclick=()=>{zh=!zh;ui()};
  $('sound').onclick=()=>{mute=!mute;if(!mute)initAudio();if(master)master.gain.value=mute?0:.76;ui()};
  canvas.addEventListener('pointerdown',e=>{
